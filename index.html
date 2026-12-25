@@ -50,7 +50,24 @@ html.dag .sky.dag,html.kveld .sky.kveld,html.natt .sky.natt{opacity:1}
 
 /* ---------- Oppsett ---------- */
 .wrap{max-width:660px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 12px 40px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.hjelp{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--mask);color:#3a2a00;font:800 28px/1 "Baloo 2",Nunito,sans-serif;cursor:pointer;
+  box-shadow:inset -3px -4px 6px rgba(0,0,0,.18),0 3px 8px rgba(0,0,0,.25)}
+.hjelp:active{transform:scale(.94)}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(94vw,580px);width:100%;background:#fbf9ff;color:#1f1a3a;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+html.kveld dialog,html.natt dialog{background:#241b4f;color:#f6f1ff}
+dialog::backdrop{background:rgba(15,10,40,.6)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
+.dh h2{font:800 26px/1.1 "Baloo 2",Nunito,sans-serif;margin:0}
+.lukk{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:transparent;font:700 20px Nunito;cursor:pointer;flex:none;opacity:.7}
+.faner{display:flex;gap:6px;padding:12px 18px 0;overflow-x:auto}
+.faner button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:2px solid rgba(127,110,190,.6);background:transparent;font:700 15px Nunito;cursor:pointer}
+.faner button[aria-selected=true]{background:var(--board);border-color:var(--board);color:#fff}
+.fane{padding:6px 18px 18px;max-height:min(62vh,560px);overflow-y:auto}
+.fane h3{font:700 19px "Baloo 2",Nunito,sans-serif;margin:14px 0 2px}
+.fane p,.fane li{margin:0 0 8px}
+.fane ul{padding-left:20px;margin:0 0 8px}
+.sig{margin:0;padding:10px 18px 16px;border-top:1px solid rgba(127,110,190,.35);text-align:right;font:700 15px "Baloo 2",Nunito,sans-serif;opacity:.75;letter-spacing:.02em}
 h1{font:800 clamp(30px,7vw,44px)/1 "Baloo 2",Nunito,sans-serif;margin:0;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.12)}
 h1 .fire{display:inline-block;color:var(--du);animation:hopp 3.5s ease-in-out infinite}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -154,9 +171,6 @@ html.kveld .velg option,html.natt .velg option{color:#1f1a3a}
 .poeng td,.poeng th{padding:3px 2px}
 .poeng tr.denne td{font-weight:800}
 .poeng td:first-child,.poeng th:first-child{text-align:left}
-details{padding:10px 14px}
-summary{cursor:pointer;font-weight:700}
-details p,details li{color:var(--soft);font-size:15px}
 .liten{font-size:13px;color:var(--soft);text-align:center;margin-top:16px}
 
 /* ---------- Overraskelser ---------- */
@@ -177,7 +191,7 @@ details p,details li{color:var(--soft);font-size:15px}
 <div class="sky natt" aria-hidden="true"><div class="mane"></div><div class="stjerner" data-antall="60" data-hoyde="90"></div></div>
 
 <main class="wrap">
-  <header><h1><span class="fire">Fire</span> på rad</h1></header>
+  <header><h1><span class="fire">Fire</span> på rad</h1><button class="hjelp" id="hjelpKnapp" aria-label="Hjelp og informasjon" title="Hjelp og informasjon">?</button></header>
 
   <section class="duell panel">
     <div class="spiller" id="duNavn"><span class="mini du"></span>Du</div>
@@ -224,19 +238,82 @@ details p,details li{color:var(--soft);font-size:15px}
     </table>
   </section>
 
-  <details class="panel">
-    <summary>Slik spiller du</summary>
-    <ul>
-      <li>Trykk på en kolonne for å slippe en rød brikke ned i den.</li>
-      <li>Den som først får fire brikker etter hverandre vinner: bortover, oppover eller på skrå.</li>
-      <li>Blir brettet fullt uten fire på rad, er det uavgjort.</li>
-      <li>Nivå 1 gjør mange tabber. Nivå 5 tenker 10 trekk frem og er svært vanskelig å slå.</li>
-      <li>Følg med: av og til skjer det små overraskelser.</li>
-    </ul>
-  </details>
-  <p class="liten">Fire på rad – del av <a href="https://enurpriv.github.io" style="color:inherit">Runes programmer</a></p>
+  <p class="liten" id="bunn"></p>
 </main>
 <canvas id="fx"></canvas>
+<dialog id="hjelp" aria-labelledby="hjelpTittel">
+<div class="dh"><h2 id="hjelpTittel">Om Fire på rad</h2><button class="lukk" id="hjelpLukk" aria-label="Lukk">✕</button></div>
+<div class="faner" role="tablist">
+<button role="tab" data-f="spill" aria-selected="true">Slik spiller du</button>
+<button role="tab" data-f="niva">Nivåene</button>
+<button role="tab" data-f="valg">Valg og app</button>
+<button role="tab" data-f="overr">Overraskelser</button>
+<button role="tab" data-f="tips">Tips</button>
+<button role="tab" data-f="hist">Historien</button>
+</div>
+<div class="fane" data-p="spill">
+<h3>Målet</h3>
+<p>Få fire av dine røde brikker etter hverandre før maskinen får fire gule. De kan ligge bortover, rett opp eller på skrå.</p>
+<h3>Slik legger du en brikke</h3>
+<p>Trykk hvor som helst i en kolonne. Brikken faller ned til den nederste ledige plassen. Med mus ser du en svak brikke over kolonnen du peker på. Er kolonnen full, rister brettet litt, og du kan velge en annen.</p>
+<h3>Maskinens tur</h3>
+<p>Mens maskinen tenker, ser robotfjeset fram og tilbake og lampa på toppen blinker. Du kan ikke legge brikker før den er ferdig.</p>
+<h3>Slutt på spillet</h3>
+<p>De fire brikkene som vant lyser opp. Blir brettet fullt uten fire på rad, er det uavgjort. Trykk «Nytt spill» for å spille igjen.</p>
+</div>
+<div class="fane" data-p="niva" hidden>
+<p>Velg nivå med knappene 1 til 5 under brettet. Byttes nivået midt i et spill, gjelder det fra neste spill.</p>
+<ul>
+<li><b>1 Nybegynner:</b> ser bare ett trekk fram og gjør mange tabber med vilje. Fint for barn og for å lære.</li>
+<li><b>2 Lett:</b> ser to trekk fram og gjør av og til en tabbe, men slipper sjelden en enkel seier til deg.</li>
+<li><b>3 Middels:</b> ser fire trekk fram og gjør bare sjelden en tabbe.</li>
+<li><b>4 Vanskelig:</b> ser sju trekk fram og gjør ingen tabber med vilje.</li>
+<li><b>5 Ekspert:</b> ser ti trekk fram. Svært vanskelig å slå, særlig hvis maskinen starter.</li>
+</ul>
+<h3>Hvordan maskinen tenker</h3>
+<p>Den prøver alle trekk den kan gjøre, så alle svarene dine, så sine egne svar igjen, så langt nivået tillater. Den antar at du alltid spiller best mulig, og velger trekket som ender best for den. Er flere trekk like gode, velger den tilfeldig blant dem, så spillene blir forskjellige.</p>
+</div>
+<div class="fane" data-p="valg" hidden>
+<h3>Hvem starter</h3>
+<p>Velg «Du», «Maskinen» eller «Annenhver» ved «Starter». Den som starter har en liten fordel.</p>
+<h3>Lyd</h3>
+<p>Knappen «Lyd» slår lyden av og på. Valget huskes.</p>
+<h3>Poengtavlen</h3>
+<p>Tavlen under knappene teller seire, tap og uavgjorte spill for hvert nivå. Den lagres bare på denne enheten, og ingen andre ser den.</p>
+<h3>Som app på mobilen</h3>
+<p>Åpne spillet i Chrome, trykk ⋮ og velg «Legg til på startskjermen» eller «Installer app». Da får du et eget ikon, og spillet virker også uten nett.</p>
+</div>
+<div class="fane" data-p="overr" hidden>
+<p>Ingen spill er helt like. Dette kan du oppleve:</p>
+<ul>
+<li><b>Robotfjeset</b> kommenterer spillet, blir overrasket når du gjør noe lurt, og danser når det vinner.</li>
+<li><b>Brikkene</b> har øyne som følger fingeren eller musa, og de blunker av og til. Nøler du lenge, ser de opp på deg. Venter du veldig lenge, sovner roboten.</li>
+<li><b>Feiringer:</b> vinner du, får du konfetti, fyrverkeri, stjerneregn eller dansende brikker.</li>
+<li><b>Gullbrikker:</b> en sjelden gang blir brikken din av gull.</li>
+<li><b>Himmelen</b> skifter mellom dag, kveld og natt ved hvert nytt spill. Følg med etter fugler om dagen og stjerneskudd om natta.</li>
+</ul>
+<p>Overraskelsene er bare pynt og påvirker ikke spillet.</p>
+</div>
+<div class="fane" data-p="tips" hidden>
+<ul>
+<li><b>Ta midten.</b> Midtkolonnen er med i flest mulige firere. Start der når du kan.</li>
+<li><b>Se etter trusler.</b> Før hvert trekk: kan maskinen få fire neste gang? Da må du blokkere.</li>
+<li><b>Lag doble trusler.</b> Har du to steder der du kan få fire samtidig, klarer ikke maskinen å stoppe begge.</li>
+<li><b>Tenk på hvem som må legge under.</b> Ikke legg en brikke rett under en plass maskinen trenger, for da kan den legge oppå.</li>
+<li><b>Øv deg oppover.</b> Slår du nivå 3 ofte, prøv 4. Nivå 5 er en ordentlig utfordring.</li>
+</ul>
+</div>
+<div class="fane" data-p="hist" hidden>
+<h3>Et gammelt spill</h3>
+<p>Spill der man skal få brikker på rad er svært gamle. Bondesjakk (tre på rad) er kjent fra oldtiden. Fire på rad med brikker som faller ned i et stående brett ble et kjent brettspill på 1970-tallet.</p>
+<h3>Løst av datamaskiner</h3>
+<p>I 1988 viste to forskere hver for seg at spillet kan «løses»: Starter du i midtkolonnen og spiller helt perfekt, vinner du alltid. Det krever likevel så mye regning at ingen mennesker klarer det i hodet.</p>
+<h3>Dette spillet</h3>
+<p>Brett, brikker, robot og overraskelser er laget fra bunnen av for dette spillet.</p>
+</div>
+<p class="sig" id="sig"></p>
+</dialog>
+
 
 <!-- Maskinens hjerne. Kjører i en egen tråd, så animasjonene går jevnt mens den tenker. -->
 <script id="hjerne" type="text/plain">
@@ -315,6 +392,7 @@ onmessage=e=>{
 
 <script>
 "use strict";
+const VERSJON="1.0";
 const B=7,H=6;
 const NIVA=[
   {navn:"Nybegynner",dybde:1,feil:{sjanse:.45,grov:true},slingring:4},
@@ -678,6 +756,15 @@ $("starter").value=innst.starter;
 $("starter").addEventListener("change",e=>{innst.starter=e.target.value;lagre()});
 function visLyd(){$("lyd").textContent=innst.lyd?"🔊 Lyd":"🔇 Lyd av";$("lyd").setAttribute("aria-pressed",innst.lyd)}
 $("lyd").addEventListener("click",()=>{innst.lyd=!innst.lyd;lagre();visLyd();lyd.pip()});
+
+/* ---------- Hjelp og signatur ---------- */
+const signatur=`Et Enur-spill · versjon ${VERSJON}`;
+$("sig").textContent=signatur;$("bunn").textContent=signatur;
+function fane(f){document.querySelectorAll(".faner button").forEach(b=>b.setAttribute("aria-selected",b.dataset.f===f));document.querySelectorAll(".fane").forEach(p=>p.hidden=p.dataset.p!==f)}
+document.querySelector(".faner").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)fane(b.dataset.f)});
+$("hjelpKnapp").addEventListener("click",()=>$("hjelp").showModal());
+$("hjelpLukk").addEventListener("click",()=>$("hjelp").close());
+$("hjelp").addEventListener("click",e=>{if(e.target===$("hjelp"))$("hjelp").close()});
 
 visNiva();visPoeng();visLyd();nyttSpill();
 

@@ -1,6 +1,8 @@
 # Fire på rad
 
 **Adresse:** https://enurpriv.github.io/firepaarad/
+**Delekopi (uten spor av GitHub):** https://firepaarad.enurr.workers.dev
+**Versjon:** 1.0
 
 ## Hva programmet gjør
 Fire på rad mot datamaskinen. Du slipper røde brikker ned i brettet, maskinen spiller gule.
@@ -9,6 +11,7 @@ Den som først får fire på rad (bortover, oppover eller på skrå) vinner.
 - **5 vanskelighetsgrader:** Nybegynner, Lett, Middels, Vanskelig og Ekspert. Maskinen prøver trekk fremover i tid (fra 1 til 10 trekk), og de letteste nivåene gjør bevisst noen tabber.
 - **Levende grafikk:** brikkene har øyne som følger fingeren og blunker, og de spretter når de lander. Maskinen er et robotfjes som tenker, kommenterer og danser når den vinner.
 - **Overraskelser:** ulike feiringer (konfetti, fyrverkeri, stjerneregn, dansende brikker), sjeldne gullbrikker, fugler og stjerneskudd, og himmelen skifter mellom dag, kveld og natt.
+- **Hjelp:** gul «?» øverst til høyre åpner hjelp i seks faner (spilleregler, nivåene, valg og app, overraskelser, tips, historien). Nederst står «Et Enur-spill · versjon X.Y».
 - Velg hvem som starter (du, maskinen eller annenhver), slå lyden av og på, og se poengtavle per nivå.
 
 ## Filer
@@ -18,8 +21,9 @@ Den som først får fire på rad (bortover, oppover eller på skrå) vinner.
 | `manifest.json` | Navn, farge og ikon når spillet installeres som app |
 | `sw.js` | Gjør at spillet kan installeres og spilles uten internett |
 | `icon-192.png`, `icon-512.png` | App-ikonet |
+| `.github/workflows/del-cloudflare.yml` | Lager en ren delekopi og legger den automatisk ut på Cloudflare hver gang spillet endres |
 
 ## Status
-Første versjon, ferdig og spillbar. Kan installeres som app på mobilen.
+Versjon 1.0 (25.12.2026): fikk standardpakken med versjonsnummer, hjelp og signatur, og automatisk delekopi på Cloudflare. Ferdig og spillbar, kan installeres som app på mobilen.
 
 Del av Runes programsamling – se startsiden https://enurpriv.github.io

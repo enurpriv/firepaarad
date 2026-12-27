@@ -311,7 +311,7 @@ html.kveld .velg option,html.natt .velg option{color:#1f1a3a}
 <h3>Dette spillet</h3>
 <p>Brett, brikker, robot og overraskelser er laget fra bunnen av for dette spillet.</p>
 </div>
-<p class="sig" id="sig"></p>
+<!-- telling-hjelp --><p class="sig" id="sig"></p>
 </dialog>
 
 
@@ -392,7 +392,7 @@ onmessage=e=>{
 
 <script>
 "use strict";
-const VERSJON="1.0";
+const VERSJON="1.1";
 const B=7,H=6;
 const NIVA=[
   {navn:"Nybegynner",dybde:1,feil:{sjanse:.45,grov:true},slingring:4},
@@ -770,5 +770,6 @@ visNiva();visPoeng();visLyd();nyttSpill();
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
+<!-- telling-kode -->
 </body>
 </html>

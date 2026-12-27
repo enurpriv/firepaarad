@@ -154,6 +154,31 @@ html.kveld .robot .hode,html.natt .robot .hode{fill:#dfe4f5}
 .brikke.trist .oyne i::after{transform:translate(0,40%)}
 @keyframes hopp{0%,100%{transform:translateY(0)}40%{transform:translateY(-22%) rotate(-6deg)}60%{transform:translateY(-22%) rotate(6deg)}}
 
+/* Tilbakemelding */
+.tbtyper{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.tbtyper label{border:2px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:20px;padding:6px 12px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.tbtyper label:has(input:checked){background:#f2b632;border-color:#f2b632;color:#2a2118;font-weight:700}
+.tbtyper input{margin:0}
+#tbTekst,#tbEpost{display:block;width:100%;font:inherit;padding:10px;margin-top:4px;border-radius:10px;background:#fff;color:#222;border:1px solid #8d8371}
+#tbTekst{min-height:90px;resize:vertical}
+#tbVindu .liten{font-size:14px;margin-top:6px}#tbVindu .tbepost{margin:2px 0 4px}
+.tbfelle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#tbStatus{min-height:1.5em}#tbStatus.feil{color:#a8313a;font-weight:700}
+.tbtakk{text-align:center;padding:14px 0 6px}.tbtakk .stor{font-size:46px;line-height:1.1}
+.tbrad{padding:8px 16px 12px}.tbrad button{width:100%;min-height:48px;border:0;border-radius:14px;background:#1f7a4c;color:#fff}
+.tbkn{display:flex;gap:8px;margin-top:8px}
+#tbVindu[open],#hjelp[open]{display:flex;flex-direction:column;max-height:92dvh}
+#hjelp .faner,#hjelp .tbrad{flex:none}
+#hjelp .fane{flex:0 1 auto}
+#tbVindu [hidden]{display:none}
+#tbVindu .inh{padding:6px 18px 18px;overflow-y:auto}
+#tbVindu .inh p{margin:0 0 8px}
+#tbVindu .liten{text-align:left;color:inherit;opacity:.85}
+#tbVindu .kn{flex:1;min-height:48px;border-radius:14px;border:0;background:rgba(127,110,190,.25);font:700 16px Nunito;cursor:pointer}
+#tbVindu .kn.go{background:var(--mask);color:#3a2a00}
+.tbrad button{font:700 16px Nunito;cursor:pointer}
+html.kveld #tbStatus.feil,html.natt #tbStatus.feil{color:#ff9b8f}
+
 /* ---------- Kontroller ---------- */
 .niva{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:30px 0 10px}
 .niva button{border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:8px 2px 6px;cursor:pointer;line-height:1.1;font-weight:700;font-size:13px}
@@ -250,6 +275,7 @@ html.kveld .velg option,html.natt .velg option{color:#1f1a3a}
 <button role="tab" data-f="overr">Overraskelser</button>
 <button role="tab" data-f="tips">Tips</button>
 <button role="tab" data-f="hist">Historien</button>
+<button role="tab" data-f="personvern">Personvern</button>
 </div>
 <div class="fane" data-p="spill">
 <h3>Målet</h3>
@@ -311,8 +337,51 @@ html.kveld .velg option,html.natt .velg option{color:#1f1a3a}
 <h3>Dette spillet</h3>
 <p>Brett, brikker, robot og overraskelser er laget fra bunnen av for dette spillet.</p>
 </div>
-<!-- telling-hjelp --><p class="sig" id="sig"></p>
+<div class="fane" data-p="personvern" hidden>
+<p><b>Vi henter ikke inn opplysninger som kan knyttes til deg som person.</b> Eneste unntak er det du selv velger å skrive i en tilbakemelding.</p>
+<h3>Det som blir på din enhet</h3>
+<p>Poengtavlen og valgene dine lagres bare i nettleseren din. Ingen andre ser det.</p>
+<!-- telling-hjelp -->
+<h3>Hvis du sender en tilbakemelding</h3>
+<p>Da får vi det du skriver, sammen med programnavn, versjon, nettlesertype og land. Meldingene lagres hos en amerikansk nettjeneste.</p>
+<p><b>E-post er frivillig.</b> Tilbakemeldinger fungerer like fint uten. Skriv den bare hvis du vil åpne for et svar, men det er ikke sikkert du får det. Adressen knyttes kun til den ene tilbakemeldingen, og blir ikke samlet eller brukt på noen annen måte.</p>
+<h3>Skrifttyper fra Google</h3>
+<p>Bokstavene på siden hentes fra Google. Da får Google IP-adressen din, slik et nettsted alltid gjør når det sender noe til deg.</p>
+<h3>Slik er det i dag</h3>
+<p>Spillet har ingen reklame og ingen innlogging, og det bruker ikke informasjonskapsler (cookies). Hvis noe av dette endrer seg, står det her.</p>
+</div>
+<div class="tbrad"><button id="tbKnapp" title="Meld fra om feil, forslag eller ros">💬 Gi tilbakemelding</button></div>
+<p class="sig" id="sig"></p>
 </dialog>
+
+<!-- Tilbakemelding -->
+<dialog id="tbVindu" aria-labelledby="tbTittel"><div class="dh"><h2 id="tbTittel">Gi tilbakemelding</h2><button class="lukk" id="tbLukk" aria-label="Lukk">✕</button></div>
+<div class="inh">
+<div id="tbSkjema">
+<p>Har du funnet en feil, har du et forslag, eller er det noe du liker? Skriv det her, så kommer det fram til den som har laget spillet.</p>
+<div class="tbtyper" role="radiogroup" aria-label="Hva gjelder det?">
+<label><input type="radio" name="tbType" value="feil"> 🐞 Feil</label>
+<label><input type="radio" name="tbType" value="forslag" checked> 💡 Forslag</label>
+<label><input type="radio" name="tbType" value="ros"> 👍 Ros</label>
+<label><input type="radio" name="tbType" value="annet"> 💬 Annet</label>
+</div>
+<label for="tbTekst"><b>Din melding</b></label>
+<textarea id="tbTekst" maxlength="4000" placeholder="Skriv så konkret du kan. Ved feil: hva gjorde du, og hva skjedde?"></textarea>
+<p class="liten" id="tbTeller">0 av 4000 tegn</p>
+<label for="tbEpost"><b>E-post</b> (frivillig, kan stå tomt)</label>
+      <p class="liten tbepost"><b>Tilbakemeldingen fungerer like fint uten e-post.</b> Skriv den bare hvis du vil åpne for et svar. Det er ikke sikkert du får svar.</p>
+<input type="email" id="tbEpost" maxlength="120" placeholder="navn@eksempel.no" autocomplete="email">
+<div class="tbfelle" aria-hidden="true"><label>Nettside <input type="text" id="tbFelle" tabindex="-1" autocomplete="off"></label></div>
+<p class="liten">Med meldingen følger programnavn, versjon, nettlesertype og land. Ikke skriv passord eller andre personlige opplysninger. Les mer under «Personvern» i hjelpen.</p>
+<p id="tbStatus" role="status"></p>
+</div>
+<div id="tbTakk" class="tbtakk" hidden>
+<p class="stor">🙏</p>
+<h3>Takk! Meldingen er sendt.</h3>
+<p>Den blir lest. Skrev du e-post, kan det hende du får svar, men det er ikke sikkert.</p>
+</div>
+<div class="tbkn"><button class="kn" id="tbAvbryt">Avbryt</button><button class="kn go" id="tbSend">Send</button></div>
+</div></dialog>
 
 
 <!-- Maskinens hjerne. Kjører i en egen tråd, så animasjonene går jevnt mens den tenker. -->
@@ -392,7 +461,7 @@ onmessage=e=>{
 
 <script>
 "use strict";
-const VERSJON="1.1";
+const VERSJON="1.2";
 const B=7,H=6;
 const NIVA=[
   {navn:"Nybegynner",dybde:1,feil:{sjanse:.45,grov:true},slingring:4},
@@ -765,6 +834,39 @@ document.querySelector(".faner").addEventListener("click",e=>{const b=e.target.c
 $("hjelpKnapp").addEventListener("click",()=>$("hjelp").showModal());
 $("hjelpLukk").addEventListener("click",()=>$("hjelp").close());
 $("hjelp").addEventListener("click",e=>{if(e.target===$("hjelp"))$("hjelp").close()});
+
+// ---------- TILBAKEMELDING ----------
+const TB_ADRESSE = "https://tilbakemelding.enurr.workers.dev/send";
+function aapneTilbake() {
+  $("tbSkjema").hidden = false; $("tbTakk").hidden = true; $("tbSend").hidden = false;
+  $("tbAvbryt").textContent = "Avbryt"; $("tbStatus").textContent = ""; $("tbStatus").className = "";
+  $("tbSend").disabled = false; $("tbVindu").showModal(); $("tbTekst").focus();
+}
+$("tbKnapp").onclick = () => { $("hjelp").close(); aapneTilbake(); };
+$("tbLukk").onclick = $("tbAvbryt").onclick = () => $("tbVindu").close();
+$("tbTekst").oninput = () => { $("tbTeller").textContent = $("tbTekst").value.length + " av 4000 tegn"; };
+$("tbSend").onclick = async () => {
+  const st = $("tbStatus"), tekst = $("tbTekst").value.trim(), epost = $("tbEpost").value.trim();
+  st.className = "feil";
+  if (tekst.length < 5) { st.textContent = "Skriv litt mer før du sender."; $("tbTekst").focus(); return; }
+  if (epost && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost)) { st.textContent = "E-postadressen ser ikke riktig ut. Rett den, eller la feltet stå tomt."; return; }
+  st.className = ""; st.textContent = "Sender …"; $("tbSend").disabled = true;
+  const type = (document.querySelector('input[name="tbType"]:checked') || {}).value || "annet";
+  try {
+    const svar = await fetch(TB_ADRESSE, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ program: "Fire på rad", versjon: VERSJON, type, tekst, epost,
+                             nettleser: navigator.userAgent.slice(0, 200), nettside: $("tbFelle").value }) });
+    const d = await svar.json().catch(() => ({}));
+    if (!svar.ok || !d.ok) throw new Error(d.feil || "Meldingen kom ikke fram.");
+    $("tbTekst").value = ""; $("tbEpost").value = ""; $("tbTeller").textContent = "0 av 4000 tegn";
+    $("tbSkjema").hidden = true; $("tbTakk").hidden = false; $("tbSend").hidden = true; $("tbAvbryt").textContent = "Lukk";
+  } catch (e) {
+    st.className = "feil";
+    st.textContent = (e instanceof TypeError ? "Fikk ikke kontakt. Sjekk nettet og prøv igjen." : e.message) + " Teksten din er tatt vare på.";
+  } finally { $("tbSend").disabled = false; }
+};
+$("tbVindu").addEventListener("click", e => { if (e.target === $("tbVindu")) $("tbVindu").close(); });
+
 
 visNiva();visPoeng();visLyd();nyttSpill();
 

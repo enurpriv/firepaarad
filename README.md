@@ -2,7 +2,7 @@
 
 **Adresse:** https://enurpriv.github.io/firepaarad/
 **Delekopi (uten spor av GitHub):** https://firepaarad.enurr.workers.dev
-**Versjon:** 1.2
+**Versjon:** 1.3
 
 ## Hva programmet gjør
 Fire på rad mot datamaskinen. Du slipper røde brikker ned i brettet, maskinen spiller gule.
@@ -25,6 +25,8 @@ Den som først får fire på rad (bortover, oppover eller på skrå) vinner.
 | `.github/workflows/del-cloudflare.yml` | Lager en ren delekopi og legger den automatisk ut på Cloudflare hver gang spillet endres |
 
 ## Status
+Versjon 1.3 (27.12.2026): signaturen og versjonen står bare under «?», likt med de andre programmene.
+
 Versjon 1.2 (27.12.2026): knapp for tilbakemelding og hjelpefane «Personvern».
 
 Versjon 1.0 (25.12.2026): fikk standardpakken med versjonsnummer, hjelp og signatur, og automatisk delekopi på Cloudflare. Ferdig og spillbar, kan installeres som app på mobilen.

@@ -2,7 +2,7 @@
 
 **Adresse:** https://enurpriv.github.io/firepaarad/
 **Delekopi (uten spor av GitHub):** https://firepaarad.enurr.workers.dev
-**Versjon:** 1.3
+**Versjon:** 1.4
 
 ## Hva programmet gjør
 Fire på rad mot datamaskinen. Du slipper røde brikker ned i brettet, maskinen spiller gule.
@@ -23,8 +23,11 @@ Den som først får fire på rad (bortover, oppover eller på skrå) vinner.
 | `sw.js` | Gjør at spillet kan installeres og spilles uten internett |
 | `icon-192.png`, `icon-512.png` | App-ikonet |
 | `.github/workflows/del-cloudflare.yml` | Lager en ren delekopi og legger den automatisk ut på Cloudflare hver gang spillet endres |
+| `baloo2.woff2`, `nunito.woff2` | Skrifttypene Baloo 2 og Nunito, se `skrifttyper-lisens.txt` |
 
 ## Status
+Versjon 1.4 (28.12.2026): skrifttypene ligger nå sammen med spillet, så ingenting hentes fra Google.
+
 Versjon 1.3 (27.12.2026): signaturen og versjonen står bare under «?», likt med de andre programmene.
 
 Versjon 1.2 (27.12.2026): knapp for tilbakemelding og hjelpefane «Personvern».

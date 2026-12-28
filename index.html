@@ -8,9 +8,12 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#3b2c7e">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
+/* Skrifttypene ligger sammen med spillet, så ingenting hentes fra andre. */
+@font-face{font-family:"Baloo 2";src:url(baloo2.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Baloo 2";src:url(baloo2.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Nunito";src:url(nunito.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Nunito";src:url(nunito.woff2) format("woff2");font-weight:700;font-display:swap}
 /* Fire på rad mot maskinen.
    Utseende: lekent og fargerikt. Himmelen bak skifter mellom dag, kveld og natt.
    Brettet er lilla, brikkene har små øyne, og maskinen er et robotfjes med humør. */
@@ -344,8 +347,6 @@ html.kveld .velg option,html.natt .velg option{color:#1f1a3a}
 <h3>Hvis du sender en tilbakemelding</h3>
 <p>Da får vi det du skriver, sammen med programnavn, versjon, nettlesertype og land. Meldingene lagres hos en amerikansk nettjeneste.</p>
 <p><b>E-post er frivillig.</b> Tilbakemeldinger fungerer like fint uten. Skriv den bare hvis du vil åpne for et svar, men det er ikke sikkert du får det. Adressen knyttes kun til den ene tilbakemeldingen, og blir ikke samlet eller brukt på noen annen måte.</p>
-<h3>Skrifttyper fra Google</h3>
-<p>Bokstavene på siden hentes fra Google. Da får Google IP-adressen din, slik et nettsted alltid gjør når det sender noe til deg.</p>
 <h3>Slik er det i dag</h3>
 <p>Spillet har ingen reklame og ingen innlogging, og det bruker ikke informasjonskapsler (cookies). Hvis noe av dette endrer seg, står det her.</p>
 </div>
@@ -460,7 +461,7 @@ onmessage=e=>{
 
 <script>
 "use strict";
-const VERSJON="1.3";
+const VERSJON="1.4";
 const B=7,H=6;
 const NIVA=[
   {navn:"Nybegynner",dybde:1,feil:{sjanse:.45,grov:true},slingring:4},

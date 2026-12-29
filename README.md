@@ -26,6 +26,8 @@ Den som først får fire på rad (bortover, oppover eller på skrå) vinner.
 | `baloo2.woff2`, `nunito.woff2` | Skrifttypene Baloo 2 og Nunito, se `skrifttyper-lisens.txt` |
 
 ## Status
+Versjon 1.5 (29.12.2026): 👍 tommel opp ved siden av tilbakemeldingsknappen under «?». Bare programnavnet sendes, og nettleseren husker at den er gitt.
+
 Versjon 1.4 (28.12.2026): skrifttypene ligger nå sammen med spillet, så ingenting hentes fra Google.
 
 Versjon 1.3 (27.12.2026): signaturen og versjonen står bare under «?», likt med de andre programmene.

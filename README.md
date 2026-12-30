@@ -2,7 +2,7 @@
 
 **Adresse:** https://enurpriv.github.io/firepaarad/
 **Delekopi (uten spor av GitHub):** https://firepaarad.enurr.workers.dev
-**Versjon:** 1.6
+**Versjon:** 1.7
 
 ## Hva programmet gjør
 Fire på rad mot datamaskinen. Du slipper røde brikker ned i brettet, maskinen spiller gule.
@@ -11,7 +11,7 @@ Den som først får fire på rad (bortover, oppover eller på skrå) vinner.
 - **5 vanskelighetsgrader:** Nybegynner, Lett, Middels, Vanskelig og Ekspert. Maskinen prøver trekk fremover i tid (fra 1 til 10 trekk), og de letteste nivåene gjør bevisst noen tabber.
 - **Levende grafikk:** brikkene har øyne som følger fingeren og blunker, og de spretter når de lander. Maskinen er et robotfjes som tenker, kommenterer og danser når den vinner.
 - **Overraskelser:** ulike feiringer (konfetti, fyrverkeri, stjerneregn, dansende brikker), sjeldne gullbrikker, fugler og stjerneskudd, og himmelen skifter mellom dag, kveld og natt.
-- **Hjelp:** gul «?» øverst til høyre åpner hjelp i sju faner (spilleregler, nivåene, valg og app, overraskelser, tips, historien, personvern). Nederst står «Et Enur-spill · versjon X.Y».
+- **Hjelp:** gul «?» øverst til høyre åpner hjelp i åtte faner (spilleregler, nivåene, valg og app, overraskelser, tips, historien, personvern, hvem står bak). Nederst står «Et Enur-spill · versjon X.Y».
 - **💬 Gi tilbakemelding** nederst i «?»-vinduet: feil, forslag, ros eller annet, med frivillig e-post. Sendes til en egen mottaker og blir en sak i et privat repo. Ingenting fra spillet følger med.
 - Velg hvem som starter (du, maskinen eller annenhver), slå lyden av og på, og se poengtavle per nivå.
 
@@ -26,6 +26,8 @@ Den som først får fire på rad (bortover, oppover eller på skrå) vinner.
 | `baloo2.woff2`, `nunito.woff2` | Skrifttypene Baloo 2 og Nunito, se `skrifttyper-lisens.txt` |
 
 ## Status
+Versjon 1.7 (30.12.2026): ny hjelpefane «Hvem står bak?», med lenke til Enurs verksted.
+
 Versjon 1.6 (30.12.2026): «Hvem har laget dette?» nederst i hjelpefanen «Personvern».
 
 Versjon 1.5 (29.12.2026): 👍 tommel opp ved siden av tilbakemeldingsknappen under «?». Bare programnavnet sendes, og nettleseren husker at den er gitt.

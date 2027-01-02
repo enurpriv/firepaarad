@@ -63,12 +63,13 @@ dialog::backdrop{background:rgba(15,10,40,.6)}
 .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
 .dh h2{font:800 26px/1.1 "Baloo 2",Nunito,sans-serif;margin:0}
 .lukk{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:transparent;font:700 20px Nunito;cursor:pointer;flex:none;opacity:.7}
-.faner{display:flex;gap:6px;padding:12px 18px 0;overflow-x:auto}
+#hjelp{max-width:min(94vw,740px)}
+.faner{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 0}
 .faner button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:2px solid rgba(127,110,190,.6);background:transparent;font:700 15px Nunito;cursor:pointer}
 .faner button[aria-selected=true]{background:var(--board);border-color:var(--board);color:#fff}
 .fane{padding:6px 18px 18px;max-height:min(62vh,560px);overflow-y:auto}
 .fane h3{font:700 19px "Baloo 2",Nunito,sans-serif;margin:14px 0 2px}
-.fane p,.fane li{margin:0 0 8px}
+.fane p,.fane li{margin:0 0 8px;max-width:68ch}
 .fane ul{padding-left:20px;margin:0 0 8px}
 a.flere.flere{display:inline-block;margin:4px 0 8px;padding:12px 20px;border-radius:999px;background:#1f7a4c;color:#fff;font-weight:700;text-decoration:none}
 .sig{margin:0;padding:10px 18px 16px;border-top:1px solid rgba(127,110,190,.35);text-align:right;font:700 15px "Baloo 2",Nunito,sans-serif;opacity:.75;letter-spacing:.02em}
@@ -173,7 +174,10 @@ html.kveld .robot .hode,html.natt .robot .hode{fill:#dfe4f5}
 .tbkn{display:flex;gap:8px;margin-top:8px}
 #tbVindu[open],#hjelp[open]{display:flex;flex-direction:column;max-height:92dvh}
 #hjelp .faner,#hjelp .tbrad{flex:none}
-#hjelp .fane{flex:0 1 auto}
+#hjelp .fane{flex:0 1 auto;max-height:none}
+@media(max-width:480px){.faner{gap:5px;padding-left:14px;padding-right:14px}.faner button{padding-left:10px;padding-right:10px}}
+/* Lav skjerm, som en mobil på siden: hele vinduet ruller, så det blir plass til teksten */
+@media(max-height:500px){#hjelp[open]{overflow-y:auto}#hjelp[open]>.fane{flex:none;max-height:none}}
 #tbVindu [hidden]{display:none}
 #tbVindu .inh{padding:6px 18px 18px;overflow-y:auto}
 #tbVindu .inh p{margin:0 0 8px}
@@ -488,7 +492,7 @@ onmessage=e=>{
 
 <script>
 "use strict";
-const VERSJON="1.8";
+const VERSJON="1.9";
 const B=7,H=6;
 const NIVA=[
   {navn:"Nybegynner",dybde:1,feil:{sjanse:.45,grov:true},slingring:4},

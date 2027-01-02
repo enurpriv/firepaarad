@@ -2,7 +2,7 @@
 
 **Adresse:** https://enurpriv.github.io/firepaarad/
 **Delekopi (uten spor av GitHub):** https://firepaarad.enurr.workers.dev
-**Versjon:** 1.7
+**Versjon:** 1.9
 
 ## Hva programmet gjør
 Fire på rad mot datamaskinen. Du slipper røde brikker ned i brettet, maskinen spiller gule.
@@ -26,6 +26,8 @@ Den som først får fire på rad (bortover, oppover eller på skrå) vinner.
 | `baloo2.woff2`, `nunito.woff2` | Skrifttypene Baloo 2 og Nunito, se `skrifttyper-lisens.txt` |
 
 ## Status
+Versjon 1.9 (2.1.2027): hjelpevinduet er bredere på PC, og fanene går over flere linjer, så alle er synlige på både PC og mobil.
+
 Versjon 1.8 (1.1.2027): ny hjelpefane «Vis på TV», som forklarer hvordan skjermen vises på TV fra telefon og nettbrett.
 
 Versjon 1.7 (30.12.2026): ny hjelpefane «Hvem står bak?», med lenke til Enurs verksted.

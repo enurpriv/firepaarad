@@ -22,7 +22,7 @@
   --board:#4b3a9c;--board2:#33267a;--hole:#1d1645;
   --du:#ef4b4f;--du2:#a8202a;--mask:#f7c63c;--mask2:#b8800a;
   --gap:6px;
-  --c:max(38px,min(calc((min(100vw,640px) - 64px) / 7), calc((100svh - 330px) / 6), 78px));
+  --c:max(min(38px,calc((100vw - 84px) / 7)),min(calc((min(100vw,640px) - 64px) / 7), calc((100svh - 330px) / 6), 78px));
 }
 html.kveld,html.natt{--ink:#f6f1ff;--soft:#d9d0f5;--panel:rgba(28,20,62,.6);--line:rgba(255,255,255,.18)}
 *{box-sizing:border-box;min-width:0}
@@ -73,7 +73,13 @@ dialog::backdrop{background:rgba(15,10,40,.6)}
 .fane ul{padding-left:20px;margin:0 0 8px}
 a.flere.flere{display:inline-block;margin:4px 0 8px;padding:12px 20px;border-radius:999px;background:#1f7a4c;color:#fff;font-weight:700;text-decoration:none}
 .sig{margin:0;padding:10px 18px 16px;border-top:1px solid rgba(127,110,190,.35);text-align:right;font:700 15px "Baloo 2",Nunito,sans-serif;opacity:.75;letter-spacing:.02em}
-h1{font:800 clamp(30px,7vw,44px)/1 "Baloo 2",Nunito,sans-serif;margin:0;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+h1{flex:1;white-space:nowrap;font:800 clamp(22px,8vw - 3px,44px)/1 "Baloo 2",Nunito,sans-serif;margin:0;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.spr{display:flex;flex:none;background:#2c2160;border-radius:24px;padding:3px}
+.spr button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;min-width:44px;padding:0 11px;border:0;border-radius:21px;background:none;color:#fff;font:700 15px Nunito,sans-serif;cursor:pointer}
+.spr button[aria-pressed=true]{background:#fff;color:#1f1a3a}
+.spr svg{height:17px;width:23px;flex:none;border-radius:2px}.spr button[aria-pressed=false] svg{opacity:.75}
+@media(max-width:620px){.spr span{display:none}.spr button{padding:0 9px}header{gap:8px}}
+@media(max-width:360px){.spr button{min-width:38px;padding:0 6px}}
 h1 .fire{display:inline-block;color:var(--du);animation:hopp 3.5s ease-in-out infinite}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
@@ -192,6 +198,8 @@ html.kveld #tbStatus.feil,html.natt #tbStatus.feil{color:#ff9b8f}
 .niva button{border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:8px 2px 6px;cursor:pointer;line-height:1.1;font-weight:700;font-size:13px}
 .niva button b{display:block;font:800 20px/1 "Baloo 2",Nunito,sans-serif;margin-bottom:2px}
 .niva button[aria-pressed=true]{background:var(--board);color:#fff;border-color:var(--board);box-shadow:0 4px 12px rgba(40,20,120,.35)}
+.niva button{font-size:min(13px,3vw);padding-left:0;padding-right:0}
+@media(max-width:360px){.niva{gap:3px}.niva button{font-size:9.5px}}
 .knapper{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:12px}
 .knapp{border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--panel);border:1px solid var(--line)}
 .knapp.hoved{background:var(--du);color:#fff;border-color:var(--du);box-shadow:0 4px 0 var(--du2)}
@@ -230,14 +238,14 @@ html.kveld .velg option,html.natt .velg option{color:#1f1a3a}
 <div class="sky natt" aria-hidden="true"><div class="mane"></div><div class="stjerner" data-antall="60" data-hoyde="90"></div></div>
 
 <main class="wrap">
-  <header><h1><span class="fire">Fire</span> på rad</h1><button class="hjelp" id="hjelpKnapp" aria-label="Hjelp og informasjon" title="Hjelp og informasjon">?</button></header>
+  <header><h1><span class="fire">Fire</span> på rad</h1><div class="spr" id="sprakvalg" role="group" aria-label="Språk"></div><button class="hjelp" id="hjelpKnapp" aria-label="Hjelp og informasjon" title="Hjelp og informasjon">?</button></header>
 
   <section class="duell panel">
-    <div class="spiller" id="duNavn"><span class="mini du"></span>Du</div>
+    <div class="spiller" id="duNavn"><span class="mini du"></span><span>Du</span></div>
     <div class="status" id="status" aria-live="polite">Din tur</div>
     <div class="robot-boks">
       <div class="boble" id="boble"></div>
-      <svg class="robot" id="robot" viewBox="0 0 100 100" aria-label="Maskinen">
+      <svg class="robot" id="robot" viewBox="0 0 100 100">
         <line x1="50" y1="14" x2="50" y2="4" stroke="#5a5f86" stroke-width="3"/>
         <circle class="lys" cx="50" cy="5" r="5"/>
         <rect class="hode" x="12" y="14" width="76" height="70" rx="20"/>
@@ -319,6 +327,8 @@ html.kveld .velg option,html.natt .velg option{color:#1f1a3a}
 <p>Velg «Du», «Maskinen» eller «Annenhver» ved «Starter». Den som starter har en liten fordel.</p>
 <h3>Lyd</h3>
 <p>Knappen «Lyd» slår lyden av og på. Valget huskes.</p>
+<h3>Norsk eller svensk</h3>
+<p>Bytt språk med flaggene øverst, også midt i et spill. Spillet husker valget til neste gang.</p>
 <h3>Poengtavlen</h3>
 <p>Tavlen under knappene teller seire, tap og uavgjorte spill for hvert nivå. Den lagres bare på denne enheten, og ingen andre ser den.</p>
 <h3>Som app på mobilen</h3>
@@ -364,7 +374,7 @@ html.kveld .velg option,html.natt .velg option{color:#1f1a3a}
 <div class="fane" data-p="personvern" hidden>
 <p><b>Vi henter ikke inn opplysninger som kan knyttes til deg som person.</b> Eneste unntak er det du selv velger å skrive i en tilbakemelding.</p>
 <h3>Det som blir på din enhet</h3>
-<p>Poengtavlen og valgene dine lagres bare i nettleseren din. Ingen andre ser det.</p>
+<p>Poengtavlen, språket og valgene dine lagres bare i nettleseren din. Ingen andre ser det.</p>
 <!-- telling-hjelp -->
 <h3>Hvis du sender en tilbakemelding</h3>
 <p>Da får vi det du skriver, sammen med programnavn, versjon, nettlesertype og land. Meldingene lagres hos en amerikansk nettjeneste.</p>
@@ -490,9 +500,10 @@ onmessage=e=>{
 };
 </script>
 
+<script src="sprak.js"></script>
 <script>
 "use strict";
-const VERSJON="1.9";
+const VERSJON="2.0";
 const B=7,H=6;
 const NIVA=[
   {navn:"Nybegynner",dybde:1,feil:{sjanse:.45,grov:true},slingring:4},
@@ -573,8 +584,11 @@ function fjes(uttrykk,klasse=""){
   $("munn").setAttribute("d",MUNN[uttrykk]||MUNN.noytral);
   robot.setAttribute("class","robot "+klasse);
 }
-function si(tekst,ms=2200){
-  boble.textContent=tekst;boble.classList.add("vis");
+// Det roboten sier gis som en funksjon, så det kan skrives om igjen når språket byttes midt i et spill
+let replikk=()=>"";
+const prat=(slag,ms)=>{const x=tilf(PRAT[slag]);si(()=>t(x),ms)};
+function si(f,ms=2200){
+  replikk=f;boble.textContent=f();boble.classList.add("vis");
   clearTimeout(bobleTimer);bobleTimer=setTimeout(()=>boble.classList.remove("vis"),ms);
 }
 setInterval(()=>{ // roboten blunker av og til
@@ -588,7 +602,7 @@ const hull=[]; // hull[c][r], r=0 er nederst
 for(let c=0;c<B;c++)hull.push([]);
 for(let vr=0;vr<H;vr++)for(let c=0;c<B;c++){
   const d=document.createElement("div");d.className="hull";d.dataset.c=c;
-  d.setAttribute("role","button");d.setAttribute("aria-label","Kolonne "+(c+1));
+  d.setAttribute("role","button");
   brettEl.appendChild(d);hull[c][H-1-vr]=d;
 }
 for(let c=0;c<B;c++){const s=document.createElement("div");s.className="spok";forhand.appendChild(s)}
@@ -601,7 +615,7 @@ function nyttSpill(){
   document.querySelectorAll(".brikke").forEach(b=>b.remove());
   brettEl.classList.remove("ser-opp");
   fx.stopp();nyHimmel();
-  fjes("glad");setTimeout(()=>fjes("noytral"),1200);si(tilf(PRAT.start));
+  fjes("glad");setTimeout(()=>fjes("noytral"),1200);prat("start");
   let start=innst.starter;
   if(start==="bytt")start=innst.sistStart==="du"?"maskin":"du";
   innst.sistStart=start;lagre();
@@ -609,9 +623,11 @@ function nyttSpill(){
   visTur();
   if(tur===2)setTimeout(maskinTrekk,900);
 }
+let stilling="Din tur";
+function visStilling(x){stilling=x;$("status").textContent=t(x)}
 function visTur(){
   $("duNavn").classList.toggle("aktiv",tur===1&&!ferdig);
-  if(!ferdig)$("status").textContent=tur===1?"Din tur":"Maskinen tenker…";
+  if(!ferdig)visStilling(tur===1?"Din tur":"Maskinen tenker…");
   brettEl.classList.toggle("opptatt",tur!==1||opptatt||ferdig);
   startVenteklokke();
 }
@@ -631,7 +647,7 @@ function legg(c,p){
   hull[c][r].appendChild(el);
   setTimeout(()=>lyd.slipp(r),tid*.7);
   setTimeout(()=>el.classList.remove("fall"),tid+20);
-  if(gull)setTimeout(()=>{lyd.gull();si(tilf(PRAT.gull));fjes("overrasket");setTimeout(()=>!ferdig&&fjes("noytral"),1300)},tid);
+  if(gull)setTimeout(()=>{lyd.gull();prat("gull");fjes("overrasket");setTimeout(()=>!ferdig&&fjes("noytral"),1300)},tid);
   return {r,tid};
 }
 function finnFire(c,r,p){
@@ -691,17 +707,17 @@ async function maskinTrekk(){
   const nr=spillNr,niva=NIVA[spillNiva];
   opptatt=true;visTur();
   fjes("tenker","tenker");
-  if(Math.random()<.45)si(tilf(PRAT.tenker),1500);
+  if(Math.random()<.45)prat("tenker",1500);
   const t0=performance.now();
   const svar=await tenk({brett,hoyder,p:2,dybde:niva.dybde,feil:niva.feil,slingring:niva.slingring});
   const brukt=performance.now()-t0;
   await vent(Math.max(0,500+Math.random()*700-brukt));
   if(nr!==spillNr)return;
   // Kommentarer ut fra hvordan maskinen synes det går
-  if(svar.tabbe&&Math.random()<.5){fjes("overrasket");si(tilf(PRAT.tabbe))}
-  else if(svar.poeng>=90000&&svar.poeng<1000000&&forrigePoeng<90000){fjes("lur");si(tilf(PRAT.vinnerSnart))}
-  else if(svar.poeng<=-90000&&forrigePoeng>-90000){fjes("overrasket");si(tilf(PRAT.overrasket))}
-  else if(innst.niva>=2&&forrigePoeng-svar.poeng>=8&&Math.random()<.6){fjes("overrasket");si(tilf(PRAT.overrasket))}
+  if(svar.tabbe&&Math.random()<.5){fjes("overrasket");prat("tabbe")}
+  else if(svar.poeng>=90000&&svar.poeng<1000000&&forrigePoeng<90000){fjes("lur");prat("vinnerSnart")}
+  else if(svar.poeng<=-90000&&forrigePoeng>-90000){fjes("overrasket");prat("overrasket")}
+  else if(innst.niva>=2&&forrigePoeng-svar.poeng>=8&&Math.random()<.6){fjes("overrasket");prat("overrasket")}
   else fjes("noytral");
   forrigePoeng=svar.poeng;
   const slutt=await spill(svar.trekk,2);
@@ -717,21 +733,21 @@ function slutt(vinner,fire){
   const p=innst.poeng[spillNiva];
   if(fire)fire.forEach(([c,r])=>hull[c][r].querySelector(".brikke").classList.add("vinn"));
   if(vinner===1){
-    p.du++;$("status").textContent="Du vant! 🎉";
-    fjes("trist","rist");si(tilf(PRAT.duVant),3200);lyd.seier();
+    p.du++;visStilling("Du vant! 🎉");
+    fjes("trist","rist");prat("duVant",3200);lyd.seier();
     const feiring=tilf(["konfetti","fyrverkeri","stjerneregn","dans"]);
     if(feiring==="dans")dansBrikker("du");else fx[feiring]();
     if(feiring!=="dans"&&Math.random()<.5)setTimeout(()=>dansBrikker("du"),900);
     gjorTrist("mask");
   }else if(vinner===2){
-    p.mask++;$("status").textContent="Maskinen vant";
-    fjes("glad","dans");si(tilf(PRAT.maskinVant),3200);lyd.tap();
+    p.mask++;visStilling("Maskinen vant");
+    fjes("glad","dans");prat("maskinVant",3200);lyd.tap();
     setTimeout(()=>dansBrikker("mask"),700);
     gjorTrist("du");
     setTimeout(()=>{if(ferdig)fjes("glad")},3500);
   }else{
-    p.u++;$("status").textContent="Uavgjort!";
-    fjes("overrasket");si(tilf(PRAT.uavgjort),3000);lyd.uavgjort();
+    p.u++;visStilling("Uavgjort!");
+    fjes("overrasket");prat("uavgjort",3000);lyd.uavgjort();
     brettEl.classList.add("rist");setTimeout(()=>brettEl.classList.remove("rist"),600);
   }
   lagre();visPoeng();
@@ -769,8 +785,8 @@ let venteTimer,soveTimer;
 function startVenteklokke(){
   stoppVenteklokke();
   if(tur!==1||ferdig)return;
-  venteTimer=setTimeout(()=>{brettEl.classList.add("ser-opp");si(tilf(PRAT.venter));fjes("lur")},9000);
-  soveTimer=setTimeout(()=>{fjes("noytral","sover");si("Zzz… 💤",4000)},25000);
+  venteTimer=setTimeout(()=>{brettEl.classList.add("ser-opp");prat("venter");fjes("lur")},9000);
+  soveTimer=setTimeout(()=>{fjes("noytral","sover");si(()=>t("Zzz… 💤"),4000)},25000);
 }
 function stoppVenteklokke(){clearTimeout(venteTimer);clearTimeout(soveTimer);if(robot.classList.contains("sover"))fjes("noytral")}
 addEventListener("pointerdown",()=>{if(tur===1&&!ferdig){brettEl.classList.remove("ser-opp");startVenteklokke()}});
@@ -839,26 +855,25 @@ const fx=(()=>{
 /* ---------- Nivåknapper, poengtavle, innstillinger ---------- */
 const nivaEl=$("niva");
 NIVA.forEach((n,i)=>{
-  const k=document.createElement("button");k.innerHTML=`<b>${i+1}</b>${n.navn}`;
+  const k=document.createElement("button");
   k.addEventListener("click",()=>{
     if(innst.niva===i)return;
     innst.niva=i;lagre();visNiva();visPoeng();lyd.pip();
-    if(antall===0||ferdig)nyttSpill();else si(`${n.navn} fra neste spill`,1800);
+    if(antall===0||ferdig)nyttSpill();else si(()=>t("{0} fra neste spill",t(n.navn)),1800);
   });
   nivaEl.appendChild(k);
 });
-function visNiva(){[...nivaEl.children].forEach((k,i)=>k.setAttribute("aria-pressed",i===innst.niva))}
+function visNiva(){[...nivaEl.children].forEach((k,i)=>{k.innerHTML=`<b>${i+1}</b>${t(NIVA[i].navn)}`;k.setAttribute("aria-pressed",i===innst.niva)})}
 function visPoeng(){
-  $("poeng").innerHTML=NIVA.map((n,i)=>{const p=innst.poeng[i];return`<tr class="${i===innst.niva?"denne":""}"><td>${i+1}. ${n.navn}</td><td>${p.du}</td><td>${p.mask}</td><td>${p.u}</td></tr>`}).join("");
+  $("poeng").innerHTML=NIVA.map((n,i)=>{const p=innst.poeng[i];return`<tr class="${i===innst.niva?"denne":""}"><td>${i+1}. ${t(n.navn)}</td><td>${p.du}</td><td>${p.mask}</td><td>${p.u}</td></tr>`}).join("");
 }
 $("nytt").addEventListener("click",()=>{lyd.pip();nyttSpill()});
 $("starter").value=innst.starter;
 $("starter").addEventListener("change",e=>{innst.starter=e.target.value;lagre()});
-function visLyd(){$("lyd").textContent=innst.lyd?"🔊 Lyd":"🔇 Lyd av";$("lyd").setAttribute("aria-pressed",innst.lyd)}
+function visLyd(){$("lyd").textContent=t(innst.lyd?"🔊 Lyd":"🔇 Lyd av");$("lyd").setAttribute("aria-pressed",innst.lyd)}
 $("lyd").addEventListener("click",()=>{innst.lyd=!innst.lyd;lagre();visLyd();lyd.pip()});
 
 /* ---------- Hjelp og signatur ---------- */
-$("sig").textContent=`Et Enur-spill · versjon ${VERSJON}`;
 function fane(f){document.querySelectorAll(".faner button").forEach(b=>b.setAttribute("aria-selected",b.dataset.f===f));document.querySelectorAll(".fane").forEach(p=>p.hidden=p.dataset.p!==f)}
 document.querySelector(".faner").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)fane(b.dataset.f)});
 $("hjelpKnapp").addEventListener("click",()=>$("hjelp").showModal());
@@ -883,12 +898,12 @@ async function giTommel() {
     const svar = await fetch(TOMMEL_ADRESSE, { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ program: "firepaarad", angre: tommelGitt }) });
     const d = await svar.json().catch(() => ({}));
-    if (!svar.ok || !d.ok) throw new Error(d.feil || "Tommelen kom ikke fram.");
+    if (!svar.ok || !d.ok) throw new Error(SPRAK === "no" && d.feil || t("Tommelen kom ikke fram."));
     tommelGitt = !tommelGitt;
     try { if (tommelGitt) localStorage.setItem(TOMMEL_NOKKEL, "1"); else localStorage.removeItem(TOMMEL_NOKKEL); } catch (e) {}
-    visTommel(tommelGitt ? "Takk for tommelen!" : "Tommelen er tatt tilbake.");
+    visTommel(t(tommelGitt ? "Takk for tommelen!" : "Tommelen er tatt tilbake."));
   } catch (e) {
-    visTommel(e instanceof TypeError ? "Fikk ikke kontakt. Sjekk nettet og prøv igjen." : e.message);
+    visTommel(e instanceof TypeError ? t("Fikk ikke kontakt. Sjekk nettet og prøv igjen.") : e.message);
   } finally { tommelSender = false; }
 }
 document.addEventListener("click", e => { if (e.target.closest("#tommel")) giTommel(); });
@@ -897,36 +912,47 @@ visTommel("");
 const TB_ADRESSE = "https://tilbakemelding.enurr.workers.dev/send";
 function aapneTilbake() {
   $("tbSkjema").hidden = false; $("tbTakk").hidden = true; $("tbSend").hidden = false;
-  $("tbAvbryt").textContent = "Avbryt"; $("tbStatus").textContent = ""; $("tbStatus").className = "";
+  $("tbAvbryt").textContent = t("Avbryt"); $("tbStatus").textContent = ""; $("tbStatus").className = "";
   $("tbSend").disabled = false; $("tbVindu").showModal(); $("tbTekst").focus();
 }
 $("tbKnapp").onclick = () => { $("hjelp").close(); aapneTilbake(); };
 $("tbLukk").onclick = $("tbAvbryt").onclick = () => $("tbVindu").close();
-$("tbTekst").oninput = () => { $("tbTeller").textContent = $("tbTekst").value.length + " av 4000 tegn"; };
+$("tbTekst").oninput = () => { $("tbTeller").textContent = t("{0} av 4000 tegn", $("tbTekst").value.length); };
 $("tbSend").onclick = async () => {
   const st = $("tbStatus"), tekst = $("tbTekst").value.trim(), epost = $("tbEpost").value.trim();
   st.className = "feil";
-  if (tekst.length < 5) { st.textContent = "Skriv litt mer før du sender."; $("tbTekst").focus(); return; }
-  if (epost && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost)) { st.textContent = "E-postadressen ser ikke riktig ut. Rett den, eller la feltet stå tomt."; return; }
-  st.className = ""; st.textContent = "Sender …"; $("tbSend").disabled = true;
+  if (tekst.length < 5) { st.textContent = t("Skriv litt mer før du sender."); $("tbTekst").focus(); return; }
+  if (epost && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost)) { st.textContent = t("E-postadressen ser ikke riktig ut. Rett den, eller la feltet stå tomt."); return; }
+  st.className = ""; st.textContent = t("Sender …"); $("tbSend").disabled = true;
   const type = (document.querySelector('input[name="tbType"]:checked') || {}).value || "annet";
   try {
     const svar = await fetch(TB_ADRESSE, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ program: "Fire på rad", versjon: VERSJON, type, tekst, epost,
+      body: JSON.stringify({ program: "Fire på rad", versjon: VERSJON, type, tekst: tekst + (SPRAK === "sv" ? "\n\n(Skrevet i den svenske utgaven)" : ""), epost,
                              nettleser: navigator.userAgent.slice(0, 200), nettside: $("tbFelle").value }) });
     const d = await svar.json().catch(() => ({}));
-    if (!svar.ok || !d.ok) throw new Error(d.feil || "Meldingen kom ikke fram.");
-    $("tbTekst").value = ""; $("tbEpost").value = ""; $("tbTeller").textContent = "0 av 4000 tegn";
-    $("tbSkjema").hidden = true; $("tbTakk").hidden = false; $("tbSend").hidden = true; $("tbAvbryt").textContent = "Lukk";
+    if (!svar.ok || !d.ok) throw new Error(SPRAK === "no" && d.feil || t("Meldingen kom ikke fram."));
+    $("tbTekst").value = ""; $("tbEpost").value = ""; $("tbTekst").oninput();
+    $("tbSkjema").hidden = true; $("tbTakk").hidden = false; $("tbSend").hidden = true; $("tbAvbryt").textContent = t("Lukk");
   } catch (e) {
     st.className = "feil";
-    st.textContent = (e instanceof TypeError ? "Fikk ikke kontakt. Sjekk nettet og prøv igjen." : e.message) + " Teksten din er tatt vare på.";
+    st.textContent = (e instanceof TypeError ? t("Fikk ikke kontakt. Sjekk nettet og prøv igjen.") : e.message) + t(" Teksten din er tatt vare på.");
   } finally { $("tbSend").disabled = false; }
 };
 $("tbVindu").addEventListener("click", e => { if (e.target === $("tbVindu")) $("tbVindu").close(); });
 
 
-visNiva();visPoeng();visLyd();nyttSpill();
+/* ---------- Språk: flaggene øverst ---------- */
+function visAlt(){
+  fastTekst();$("sig").textContent=t("Et Enur-spill · versjon {0}",VERSJON);
+  document.querySelector("a.flere").href="https://verksted.enurr.workers.dev/"+(SPRAK==="sv"?"#sv":"");
+  $("sprakvalg").innerHTML=[["no","Norsk"],["sv","Svenska"]].map(([l,navn])=>`<button data-sprak="${l}" lang="${l}" aria-pressed="${SPRAK===l}" aria-label="${navn}" title="${navn}"><svg viewBox="0 0 22 16" aria-hidden="true">${FLAGG[l]}</svg><span>${navn}</span></button>`).join("");
+  hull.forEach((kolonne,c)=>kolonne.forEach(d=>d.setAttribute("aria-label",t("Kolonne {0}",c+1))));
+  robot.setAttribute("aria-label",t("Maskinen"));$("tbTekst").oninput();visTommel("");
+  visNiva();visPoeng();visLyd();visStilling(stilling);boble.textContent=replikk();
+}
+$("sprakvalg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;settSprak(b.dataset.sprak);visAlt();$("sprakvalg").querySelector(`[data-sprak="${SPRAK}"]`).focus()});
+addEventListener("hashchange",()=>{if(sprakFraAdressen())visAlt()});
+visAlt();nyttSpill(); // den faste teksten samles før spillet tegnes
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
